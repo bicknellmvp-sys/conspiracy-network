@@ -1,0 +1,57 @@
+'use client';
+
+interface SidebarProps { onClose: () => void; }
+
+const CHARACTERS = [
+  { id: 'area51', name: 'Area 51 Whistleblower', online: true },
+  { id: 'logic', name: 'Logic Assistant', online: true },
+  { id: 'shadow', name: 'Shadow Hegemony Archivist', online: false },
+  { id: 'tiktok', name: 'TikTok Vault Insider', online: false },
+];
+
+export default function Sidebar({ onClose }: SidebarProps) {
+  return (
+    <aside
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur flex justify-end"
+      onClick={onClose}
+    >
+      <div
+        className="w-72 bg-[#080808] border-l border-[#222222] p-4"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2 className="text-sm text-[#666666] uppercase tracking-wider mb-3">
+          OPERATIVES
+        </h2>
+        <ul className="space-y-2 mb-6">
+          {CHARACTERS.map((c) => (
+            <li
+              key={c.id}
+              className="flex items-center justify-between text-sm"
+            >
+              <span className="text-[#EDEDED]">{c.name}</span>
+              <span
+                className={`text-xs ${
+                  c.online ? 'text-[#00FF66]' : 'text-[#666666]'
+                }`}
+              >
+                {c.online ? '● ONLINE' : '○ OFFLINE'}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="border-t border-[#222222] pt-3 space-y-2">
+          <div className="flex justify-between text-xs">
+            <span className="text-[#666666]">Daily Limit</span>
+            <span className="text-[#FF0055]">11/15 Used</span>
+          </div>
+          <button
+            className="w-full bg-[#00FF66] text-[#000000] font-bold rounded py-2 hover:opacity-80"
+          >
+            Unlock Unlimited — $4.99/mo
+          </button>
+        </div>
+      </div>
+    </aside>
+  );
+}

@@ -1,0 +1,9 @@
+import { remaining } from '@/lib/rateLimit';
+
+// inside the daily-limit row:
+<div className="flex justify-between text-xs">
+  <span className="text-[#666666]">Daily Limit</span>
+  <span className={remaining() === 0 ? 'text-[#FF0055]' : 'text-[#00FF66]'}>
+    {15 - remaining()}/{15} Used
+  </span>
+</div>

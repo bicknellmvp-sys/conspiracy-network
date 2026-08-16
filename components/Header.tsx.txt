@@ -1,0 +1,46 @@
+'use client';
+
+interface HeaderProps {
+  activeTab: 'tier1' | 'tier2' | 'tier3';
+  onTabChange: (tab: 'tier1' | 'tier2' | 'tier3') => void;
+  onUpgrade: () => void;
+}
+
+export default function Header({ activeTab, onTabChange, onUpgrade }: HeaderProps) {
+  const tabs = [
+    { id: 'tier1' as const, label: 'Tier 1: Free Lore', locked: false },
+    { id: 'tier2' as const, label: 'Tier 2: Shadow Hegemony 🔒', locked: true },
+    { id: 'tier3' as const, label: 'Tier 3: TikTok Vault 🔒', locked: true },
+  ];
+
+  const handleTabClick = (tab: typeof tabs[number]) => {
+    if (tab.locked) {
+      onUpgrade();
+      return;
+    }
+    onTabChange(tab.id);
+  };
+
+  return (
+    <header className="flex items-center justify-between px-6 py-4 border-b border-[#222222] bg-[#080808]">
+      <div className="text-lg font-bold tracking-wider">
+        🛸 THE CONSPIRACY NETWORK
+      </div>
+      <nav className="flex gap-4">
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            onClick={() => handleTabClick(t)}
+            className={`px-3 py-1 rounded border ${
+              activeTab === t.id
+                ? 'bg-[#111111] border-[#00FF66] text-[#00FF66]'
+                : 'border-[#222222] text-[#666666]'
+            } ${t.locked ? 'opacity-60' : ''}`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </nav>
+    </header>
+  );
+}
